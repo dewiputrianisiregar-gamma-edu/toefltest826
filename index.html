@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEFL Post Test - Gamma Edu</title>
+<style>
+  :root{
+    --navy:#0f2942; --navy2:#173a5e; --gold:#c9a24b; --gold2:#e2c477;
+    --bg:#f4f6f9; --card:#ffffff; --text:#1c2b3a; --muted:#5c6b7a;
+    --green:#1e7a4c; --red:#c23b3b; --border:#dfe4ea;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+  .topbar{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.15);position:sticky;top:0;z-index:50;}
+  .topbar h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.3px;}
+  .topbar .badge{background:var(--gold);color:var(--navy);font-weight:700;padding:4px 10px;border-radius:20px;font-size:12px;}
+  .topbar .badge.timer-warning{background:var(--red);color:#fff;}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  /* LOGIN */
+  .login-screen{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .login-box{background:#fff;border-radius:16px;padding:40px 36px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(15,41,66,.15);border-top:5px solid var(--gold);}
+  .login-box h2{margin-top:0;color:var(--navy);}
+  .login-box p{color:var(--muted);font-size:14px;}
+  .login-box input{width:100%;padding:11px 12px;margin:8px 0 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;}
+  .login-box button{width:100%;padding:12px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:.2s;}
+  .login-box button:hover{background:var(--navy2);}
+  .login-err{color:var(--red);font-size:13px;min-height:18px;margin-top:-4px;}
+  .lock-icon{width:52px;height:52px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;}
+  /* NAV */
+  .section-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+  .section-nav button{flex:1;min-width:140px;padding:12px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-weight:600;color:var(--navy);font-size:13px;transition:.15s;}
+  .section-nav button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .section-nav button:hover:not(.active){background:#eef2f6;}
+  .progress{font-size:12px;color:var(--muted);margin-top:4px;}
+  h2.section-title{color:var(--navy);border-bottom:3px solid var(--gold);padding-bottom:8px;margin-top:0;}
+  .part-title{color:var(--navy2);margin-top:26px;font-size:16px;border-left:4px solid var(--gold);padding-left:10px;}
+  .directions{background:#fbf7ec;border:1px solid #eddfb8;border-radius:10px;padding:14px 16px;font-size:13.5px;color:#6b5a2a;margin:10px 0 18px;line-height:1.5;}
+  audio{width:100%;margin:10px 0 4px;}
+  .audio-box{background:#f0f4f9;border:1px dashed #b9c6d6;border-radius:10px;padding:14px;margin-bottom:16px;}
+  .audio-box .lbl{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+  .q{border-bottom:1px solid var(--border);padding:16px 0;}
+  .q:last-child{border-bottom:none;}
+  .qnum{font-weight:700;color:var(--navy);margin-bottom:8px;}
+  .qtext{margin-bottom:10px;line-height:1.55;}
+  .opt{display:block;padding:9px 12px;margin:6px 0;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:.15s;font-size:14.5px;}
+  .opt:hover{background:#f5f8fc;}
+  .opt input{margin-right:10px;}
+  .opt.selected{border-color:var(--navy2);background:#eaf1f8;}
+  .passage{background:#fbfbf9;border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:18px;line-height:1.7;font-size:14.5px;white-space:pre-line;max-height:340px;overflow-y:auto;}
+  .passage-title{color:var(--navy);font-weight:700;margin-bottom:6px;}
+  .submit-bar{position:sticky;bottom:0;background:linear-gradient(0deg,#fff 70%,rgba(255,255,255,0));padding:18px 0 6px;}
+  .btn-submit{width:100%;padding:15px;background:var(--gold);color:var(--navy);border:none;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(201,162,75,.4);}
+  .btn-submit:hover{background:var(--gold2);}
+  /* RESULTS */
+  .score-hero{text-align:center;padding:26px;}
+  .score-hero .big{font-size:52px;font-weight:800;color:var(--navy);}
+  .score-hero .sub{color:var(--muted);font-size:14px;margin-top:4px;}
+  .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;}
+  .score-tile{background:#f7f9fb;border-radius:10px;padding:14px;text-align:center;border:1px solid var(--border);}
+  .score-tile .n{font-size:22px;font-weight:700;color:var(--navy2);}
+  .score-tile .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+  .notice{background:#fdf2f2;border:1px solid #f0c6c6;color:#8a2b2b;border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.6;margin:16px 0;}
+  .notice.info{background:#eef5fb;border-color:#c6ddf0;color:#1c4a68;}
+  .review-item{border-bottom:1px solid var(--border);padding:10px 0;font-size:13.5px;}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;}
+  .tag.correct{background:#e3f5e9;color:var(--green);}
+  .tag.wrong{background:#fbeaea;color:var(--red);}
+  .tag.na{background:#eef0f2;color:var(--muted);}
+  details{margin-top:10px;}
+  summary{cursor:pointer;color:var(--navy2);font-weight:600;font-size:13.5px;}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 40px;}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="lock-icon">🔒</div>
+    <h2>TOEFL Post Test</h2>
+    <p>Masukkan username dan password untuk membuka soal ujian.</p>
+    <input type="text" id="loginUser" placeholder="Username" autocomplete="off">
+    <input type="password" id="loginPass" placeholder="Password" autocomplete="off">
+    <div class="login-err" id="loginErr"></div>
+    <button onclick="doLogin()">Masuk</button>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <div class="topbar">
+    <h1>📘 TOEFL Post Test</h1>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="badge" id="topTimer">⏱ 115:00</span>
+      <span class="badge" id="topProgress">0 / 140 dijawab</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="card" id="pesertaNameCard" style="margin-bottom:16px;">
+      <label for="pesertaName" style="display:block;font-weight:600;color:var(--navy);margin-bottom:6px;font-size:13.5px;">Nama Peserta (wajib diisi sebelum submit)</label>
+      <input type="text" id="pesertaName" placeholder="Tulis nama lengkap Anda di sini" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14.5px;">
+    </div>
+
+    <div class="section-nav">
+      <button class="active" onclick="showSection(0)" id="navbtn0">1. Listening</button>
+      <button onclick="showSection(1)" id="navbtn1">2. Structure</button>
+      <button onclick="showSection(2)" id="navbtn2">3. Reading</button>
+    </div>
+
+    <div id="sec0"></div>
+    <div id="sec1" style="display:none;"></div>
+    <div id="sec2" style="display:none;"></div>
+
+    <div class="submit-bar">
+      <button class="btn-submit" onclick="submitTest()">✅ Selesai &amp; Lihat Skor</button>
+    </div>
+
+    <div id="results"></div>
+
+  </div>
+  <footer>TOEFL Post Test &middot; dibuat untuk latihan mandiri &middot; Gamma Edu</footer>
+</div>
+
+<script id="toefl-data" type="application/json">{"listening": {"partA": {"range": "1-30", "audio": "Part_A.mpeg", "items": [{"num": 1, "options": ["He'll correct the exams this afternoon.", "The exam will be at noon.", "He will collect the exams at 12:00.", "The tests will be graded by noon."], "answer": "D"}, {"num": 2, "options": ["Martha applied for a visa last month.", "Martha's visa will last for only a month.", "Martha arrived last month without her visa.", "One month ago Martha got her visa."], "answer": "D"}, {"num": 3, "options": ["The professor described what the students should do.", "There was a long line to register for the required class.", "It is a requirement for each professor to teach at least one course.", "The professor required the class to prepare an outline."], "answer": "A"}, {"num": 4, "options": ["Chuck had improved.", "This visit was better than the last.", "Chuck looked at him in the hospital.", "Chuck didn't seem to be doing very well."], "answer": "D"}, {"num": 5, "options": ["She thinks the tuition should be raised.", "The semester's tuition is quite affordable.", "She doesn't have enough money for her school fees.", "She has more than enough for tuition."], "answer": "C"}, {"num": 6, "options": ["He thinks he got a good grade.", "The history grades were all C or above.", "No one got history grades.", "There were no high scores."], "answer": "D"}, {"num": 7, "options": ["The parking lots were full before 10:00.", "It was impossible to start class by 10:00.", "He parked the car before class at 10:00.", "The possibility of finding a place to park increased."], "answer": "A"}, {"num": 8, "options": ["She's found a new ring.", "She needs to help him find something.", "She's shopping for a carpet.", "She's thankful she has a rag."], "answer": "C"}, {"num": 9, "options": ["In a department store", "In a bank", "In an accounting firm", "In a checkout line"], "answer": "B"}, {"num": 10, "options": ["Jane usually visits San Francisco for her vacations.", "Jane's cousin often visits San Francisco.", "Whenever there's a holiday, Jane's cousin goes to San Francisco.", "Whenever there's a holiday, Jane leaves San Francisco."], "answer": "A"}, {"num": 11, "options": ["He'd really like to have something to eat.", "Because he's weak, he can't eat.", "It's been weeks since he's had anything to eat.", "He hasn't felt like eating for weeks."], "answer": "A"}, {"num": 12, "options": ["Traffic should not be allowed.", "She thinks that the traffic should stay outside.", "She agrees that the traffic is noisy.", "She'll stay outside with the man."], "answer": "C"}, {"num": 13, "options": ["The headings for today's reading assignment.", "The chance to make the headlines.", "Her reading ability.", "The daily newspaper."], "answer": "D"}, {"num": 14, "options": ["The bus trip is only five minutes long.", "The man missed the bus by five minutes.", "The man should hurry to catch the bus.", "The bus was five minutes late."], "answer": "C"}, {"num": 15, "options": ["It's not possible to pass the class.", "She'll definitely fail.", "It's always possible.", "She shouldn't say anything about the class."], "answer": "C"}, {"num": 16, "options": ["She gave Tom money to pay the rent.", "She was given money for the rent.", "Tom borrowed money for the rent.", "She had some money to lend."], "answer": "B"}, {"num": 17, "options": ["The cake is extremely good.", "He never tasted the cake.", "He wished he hadn't tasted the cake.", "The cake has never been very good."], "answer": "A"}, {"num": 18, "options": ["At the corner she ran into another car.", "She ran to Carl because she cared.", "She unexpectedly met one of her relatives.", "Carl was running from place to place."], "answer": "C"}, {"num": 19, "options": ["She shouldn't leave her purse here.", "She's probably in the apartment.", "Her purse must not be in the apartment.", "She left without taking her purse."], "answer": "B"}, {"num": 20, "options": ["The landlord failed to collect rent on the first of last month.", "The tenants absolutely must pay rent at the beginning of the month.", "The landlord will not fail to collect your rent on the first of next month.", "It is important to call the landlord about rent on the first of the month."], "answer": "B"}, {"num": 21, "options": ["Taking the car out for a test drive", "Listening to the noises", "Fixing the car herself", "Getting the car repaired"], "answer": "D"}, {"num": 22, "options": ["Martha's jobs are easy.", "It's easy to hold two jobs.", "It's better for Martha to have two jobs.", "Martha should slow down."], "answer": "D"}, {"num": 23, "options": ["The plane took off just after he arrived.", "He arrived just after the plane took off.", "He wasn't in time to catch the plane.", "He arrived too late to catch the plane."], "answer": "A"}, {"num": 24, "options": ["He agrees with the woman's suggestion.", "Parking is not free on the weekend.", "It is not necessary for them to park.", "He thinks they don't have to pay."], "answer": "D"}, {"num": 25, "options": ["He is eager to leave his job.", "He is unhappy at the thought of retiring.", "He couldn't be unhappier about retiring.", "He is retiring too soon."], "answer": "A"}, {"num": 26, "options": ["He got the car he really wanted.", "He didn't get a new car.", "The car that he got was not his first choice.", "He didn't really want a new car."], "answer": "C"}, {"num": 27, "options": ["Mr. Drew pointedly asked the president about the committee.", "The president pointed to Mr. Drew's head.", "Mr. Drew became head of the new commission.", "Mr. Drew was committed to the president's appointments."], "answer": "C"}, {"num": 28, "options": ["She felt inferior.", "She wasn't furious.", "She felt there should have been more fairness.", "She was extremely angry."], "answer": "D"}, {"num": 29, "options": ["The man would do the dishes.", "The plates did not need to be washed.", "The man would not be ready to go.", "The dishes would not be done."], "answer": "D"}, {"num": 30, "options": ["He knew that grapes were cheaper than cherries.", "He didn't know that grapes were cheaper than cherries.", "He bought grapes because they were cheaper than cherries.", "He didn't buy either grapes or cherries because of the price."], "answer": "B"}]}, "partB": {"range": "31-38", "audio": "Part_B.mpeg", "items": [{"num": 31, "options": ["Attend a football game alone", "Go to a sporting event", "Eat in the cafeteria and study", "See a play"], "answer": "B"}, {"num": 32, "options": ["It's the final game of the season.", "It's better than the drama department's play.", "It's a very important game.", "It's close to the cafeteria."], "answer": "C"}, {"num": 33, "options": ["A play", "A game", "A study group meeting", "Dinner in the cafeteria"], "answer": "A"}, {"num": 34, "options": ["Saturday night", "After dinner in the cafeteria", "Sunday afternoon", "Maybe next weekend"], "answer": "D"}, {"num": 35, "options": ["Trash orbiting Earth", "A trip by an astronaut to the Moon", "The overabundance of garbage on Earth", "Becoming space scientists"], "answer": "A"}, {"num": 36, "options": ["From a lecture", "In a magazine article", "In a book", "On a television program"], "answer": "D"}, {"num": 37, "options": ["17,000 pounds", "3,000 tons", "3,000 pounds", "300 tons"], "answer": "B"}, {"num": 38, "options": ["She will be able to travel in space.", "The problem will take care of itself.", "Scientists will find solutions to the problem.", "The junk will fall to Earth."], "answer": "C"}]}, "partC": {"range": "39-50", "audio": "Part_C.mpeg", "items": [{"num": 39, "options": ["On the first day of class", "In the middle of the semester", "At the end of class", "In the final week of the semester"], "answer": "B"}, {"num": 40, "options": ["Later today", "By Friday of this week", "In two weeks", "In three weeks"], "answer": "C"}, {"num": 41, "options": ["Journal and magazine articles", "Books from outside the library", "Books listed in student journals", "Both books and journals"], "answer": "D"}, {"num": 42, "options": ["Two", "Three", "Five", "Seven"], "answer": "D"}, {"num": 43, "options": ["In winter", "In spring", "In summer", "In fall"], "answer": "B"}, {"num": 44, "options": ["Seasonable, with warm summers and cold winters", "Fairly constant and moderate", "Very humid", "Extremely hot year-round"], "answer": "B"}, {"num": 45, "options": ["They come from the Southwest.", "They come most days of the year.", "They are the hardest during the night.", "They increase the humidity."], "answer": "B"}, {"num": 46, "options": ["Preparing for a trip", "Writing a report about the weather", "Beginning a study of the weather", "Buying warm clothes for a trip"], "answer": "A"}, {"num": 47, "options": ["Modern American Authors", "United States History", "American Democracy", "Nineteenth-Century American Literature"], "answer": "D"}, {"num": 48, "options": ["The death of Abraham Lincoln", "The beauty of American democracy", "The raising of plants", "The maturity of poetry"], "answer": "B"}, {"num": 49, "options": ["It's a poem about the author.", "It's a poem about Abraham Lincoln.", "It's a collection of twelve poems that remained unchanged.", "It's a volume of poetry that grew with its author."], "answer": "D"}, {"num": 50, "options": ["\"Leaves of Grass\"", "\"Song of Myself\"", "\"When Lilacs Last in the Dooryard Bloomed\"", "\"American Democracy\""], "answer": "B"}]}}, "structure": {"structure": [{"num": 1, "sentence": "______, the outermost layer of skin, is about as thick as a sheet of paper over most of the skin.", "options": ["It is the epidermis", "In the epidermis", "The epidermis", "The epidermis is"], "answer": "C"}, {"num": 2, "sentence": "Sam Spade in “The Maltese Falcon” and Rick Blaine in “Casablanca” ______ of Humphrey Bogart's more famous roles.", "options": ["they are two", "two of them are", "two of them", "are two"], "answer": "D"}, {"num": 3, "sentence": "The compound microscope has not one ______ two lenses.", "options": ["and also", "but", "and there are", "but there are"], "answer": "B"}, {"num": 4, "sentence": "During the Precambrian period, the Earth's crust formed, and life ______ in the seas.", "options": ["first appeared", "first to appear", "is first appearing", "appearing"], "answer": "A"}, {"num": 5, "sentence": "The hard palate forms a partition ______ and nasal passages.", "options": ["the mouth", "between the mouth", "is between the mouth", "it is between the mouth"], "answer": "B"}, {"num": 6, "sentence": "Conditions required for seed germination include abundant water, an adequate supply of oxygen, and ______.", "options": ["the temperatures must be appropriate", "having appropriate temperatures", "appropriate temperatures", "appropriately temperate"], "answer": "C"}, {"num": 7, "sentence": "When fluid accumulates against the eardrum, a second more insidious type of ______.", "options": ["otitis media may develop", "developing otitis media", "the development of otitis media", "to develop otitis media"], "answer": "A"}, {"num": 8, "sentence": "Some general theories of motivation, from which other motives develop, ______.", "options": ["identify a limited number", "identification of a limited amount", "identify a limited amount", "identifying a limited number"], "answer": "A"}, {"num": 9, "sentence": "Before the Statue of Liberty arrived in the United States, newspapers invited the public to help determine where ______ placed after its arrival.", "options": ["should the statue be", "the statue being", "it should be the statue", "the statue should be"], "answer": "D"}, {"num": 10, "sentence": "Hydroelectric power can be produced by ______ and using tidal flow to run turbines.", "options": ["water basins are dammed", "damming water basins", "to dam water basins", "dams in water basins"], "answer": "B"}, {"num": 11, "sentence": "Abraham Lincoln and Jefferson Davis, ______ of the Union and the Confederacy during the Civil War, were both born in Kentucky.", "options": ["they were opposing presidents", "were opposing presidents", "opposing presidents", "presidents opposed"], "answer": "C"}, {"num": 12, "sentence": "A stock ______ at an inflated price is called a watered stock.", "options": ["issued", "it is issued", "it is issued", "which issued"], "answer": "A"}, {"num": 13, "sentence": "The leaves of the white mulberry provide food for silkworms, ______ silk fabrics are woven.", "options": ["whose cocoons", "from cocoons", "whose cocoons are from", "from whose cocoons"], "answer": "D"}, {"num": 14, "sentence": "Not only ______ generate energy, but it also produces fuel for other reactors.", "options": ["a nuclear breeder reactor", "it is a nuclear breeder reactor", "does a nuclear breeder reactor", "is a nuclear breeder reactor"], "answer": "C"}, {"num": 15, "sentence": "D.W. Griffith pioneered many of the stylistic features and filmmaking techniques ______ as the Hollywood standard.", "options": ["that established", "that became established", "what established", "what became established"], "answer": "B"}], "written_expression": [{"num": 16, "sentence": "Mosquitoes will [[accepts]] the malaria parasite at only one stage of the parasite's complex life cycle.", "display": "Mosquitoes will accepts the malaria parasite at only one stage of the parasite's complex life cycle.", "options": ["accepts", "Mosquitoes will", "at only one stage", "complex life cycle"], "answer": "A", "error_phrase": "accepts", "correction": "accept"}, {"num": 17, "sentence": "The counterpart of a [[negative electrons]] is the positive proton.", "display": "The counterpart of a negative electrons is the positive proton.", "options": ["The counterpart", "negative electrons", "is the", "positive proton"], "answer": "B", "error_phrase": "negative electrons", "correction": "negative electron"}, {"num": 18, "sentence": "The ankle joint [[occur]] where the lower ends of the tibia and fibula slot neatly around the talus.", "display": "The ankle joint occur where the lower ends of the tibia and fibula slot neatly around the talus.", "options": ["The ankle joint", "slot neatly", "occur", "around the talus"], "answer": "C", "error_phrase": "occur", "correction": "occurs"}, {"num": 19, "sentence": "In the United States and Canada, motor vehicle laws affect [[the operate]] of motorcycles as well as automobiles.", "display": "In the United States and Canada, motor vehicle laws affect the operate of motorcycles as well as automobiles.", "options": ["motor vehicle laws", "affect", "as well as automobiles", "the operate"], "answer": "D", "error_phrase": "the operate", "correction": "the operation"}, {"num": 20, "sentence": "The neocortex is, in evolutionary terms, [[most recent layer]] of the brain.", "display": "The neocortex is, in evolutionary terms, most recent layer of the brain.", "options": ["most recent layer", "The neocortex is", "in evolutionary terms", "of the brain"], "answer": "A", "error_phrase": "most recent layer", "correction": "the most recent layer"}, {"num": 21, "sentence": "There are more than eighty-four million specimens in the National Museum of Natural History's collection of biological, geological, archeological, and [[anthropology]] treasures.", "display": "There are more than eighty-four million specimens in the National Museum of Natural History's collection of biological, geological, archeological, and anthropology treasures.", "options": ["more than eighty-four million", "anthropology", "collection of", "archeological"], "answer": "B", "error_phrase": "anthropology", "correction": "anthropological"}, {"num": 22, "sentence": "After George Washington married widow Martha Custis, the couple came to [[resides]] at Mount Vernon.", "display": "After George Washington married widow Martha Custis, the couple came to resides at Mount Vernon.", "options": ["married widow Martha Custis", "the couple", "resides", "came to"], "answer": "C", "error_phrase": "resides", "correction": "reside"}, {"num": 23, "sentence": "At this stage [[in their development]], rubberized asphalt can hardly be classified as cutting edge.", "display": "At this stage in their development, rubberized asphalt can hardly be classified as cutting edge.", "options": ["rubberized asphalt", "can hardly", "cutting edge", "in their development"], "answer": "D", "error_phrase": "in their development", "correction": "in its development"}, {"num": 24, "sentence": "Rhesus monkeys exhibit patterns [[of shy]] similar to those in humans.", "display": "Rhesus monkeys exhibit patterns of shy similar to those in humans.", "options": ["of shy", "Rhesus monkeys", "exhibit patterns", "similar to those in humans"], "answer": "A", "error_phrase": "of shy", "correction": "of shyness"}, {"num": 25, "sentence": "In space, with no gravity for muscles to work against, the body becomes [[weakly]].", "display": "In space, with no gravity for muscles to work against, the body becomes weakly.", "options": ["with no gravity", "weakly", "for muscles to work against", "the body becomes"], "answer": "B", "error_phrase": "weakly", "correction": "weak"}, {"num": 26, "sentence": "Fort Jefferson, in the Dry Tortugas off the southern tip of Florida, [[can be reach]] only by boat or plane.", "display": "Fort Jefferson, in the Dry Tortugas off the southern tip of Florida, can be reach only by boat or plane.", "options": ["in the Dry Tortugas", "off the southern tip", "can be reach", "by boat or plane"], "answer": "C", "error_phrase": "can be reach", "correction": "can be reached"}, {"num": 27, "sentence": "A zoom lens produces an inverted real image, either on the film in a camera [[and]] on the light-sensitive tube of a television camera.", "display": "A zoom lens produces an inverted real image, either on the film in a camera and on the light-sensitive tube of a television camera.", "options": ["produces an inverted", "real image", "light-sensitive tube", "and"], "answer": "D", "error_phrase": "and", "correction": "or"}, {"num": 28, "sentence": "Supersonic flight is flight that is [[faster the]] speed of sound.", "display": "Supersonic flight is flight that is faster the speed of sound.", "options": ["faster the", "Supersonic flight", "flight that is", "speed of sound"], "answer": "A", "error_phrase": "faster the", "correction": "faster than the"}, {"num": 29, "sentence": "The Betataken House Ruins at Navajo National Monument [[is]] among the largest and most elaborate cliff dwellings in the country.", "display": "The Betataken House Ruins at Navajo National Monument is among the largest and most elaborate cliff dwellings in the country.", "options": ["The Betataken House Ruins", "is", "most elaborate cliff dwellings", "in the country"], "answer": "B", "error_phrase": "is", "correction": "are"}, {"num": 30, "sentence": "It is a common observation that liquids will soak through some materials but not [[through other]].", "display": "It is a common observation that liquids will soak through some materials but not through other.", "options": ["a common observation", "will soak through", "through other", "some materials"], "answer": "C", "error_phrase": "through other", "correction": "through others"}, {"num": 31, "sentence": "The number of wild horses on Assateague [[are increasing]] lately, resulting in overgrazed marsh and dune grasses.", "display": "The number of wild horses on Assateague are increasing lately, resulting in overgrazed marsh and dune grasses.", "options": ["The number of wild horses", "resulting in", "dune grasses", "are increasing"], "answer": "D", "error_phrase": "are increasing", "correction": "is increasing"}, {"num": 32, "sentence": "The newsreels of Hearst Metronome News, which formed part of every moviegoer's experience in the era before television, [[offer an]] unique record of the events of the 1930s.", "display": "The newsreels of Hearst Metronome News, which formed part of every moviegoer's experience in the era before television, offer an unique record of the events of the 1930s.", "options": ["offer an", "The newsreels", "which formed part", "of the events of the 1930s"], "answer": "A", "error_phrase": "offer an", "correction": "offer a"}, {"num": 33, "sentence": "[[Unlikely]] gas sport balloons, hot air balloons do not have nets.", "display": "Unlikely gas sport balloons, hot air balloons do not have nets.", "options": ["gas sport balloons", "Unlikely", "hot air balloons", "do not have nets"], "answer": "B", "error_phrase": "Unlikely", "correction": "Unlike"}, {"num": 34, "sentence": "Born in Massachusetts in 1852, Albert Farbanks [[has begun]] making banjos in Boston in the late 1870s.", "display": "Born in Massachusetts in 1852, Albert Farbanks has begun making banjos in Boston in the late 1870s.", "options": ["Born in Massachusetts", "making banjos in Boston", "has begun", "in the late 1870s"], "answer": "C", "error_phrase": "has begun", "correction": "began"}, {"num": 35, "sentence": "Dwight David Eisenhower, military officer and thirty-fourth president of the United States, lived in the White House [[and of least]] thirty-seven other residences.", "display": "Dwight David Eisenhower, military officer and thirty-fourth president of the United States, lived in the White House and of least thirty-seven other residences.", "options": ["military officer", "lived in the White House", "thirty-seven other residences", "and of least"], "answer": "D", "error_phrase": "and of least", "correction": "and at least"}, {"num": 36, "sentence": "Methane in wetlands comes from soil bacteria [[that consumes]] organic plant matter.", "display": "Methane in wetlands comes from soil bacteria that consumes organic plant matter.", "options": ["that consumes", "Methane in wetlands", "soil bacteria", "organic plant matter"], "answer": "A", "error_phrase": "that consumes", "correction": "that consume"}, {"num": 37, "sentence": "Alois Alzheimer made the first [[observers]] of the telltale signs of the disease that today bears his name.", "display": "Alois Alzheimer made the first observers of the telltale signs of the disease that today bears his name.", "options": ["Alois Alzheimer made", "observers", "the telltale signs", "bears his name"], "answer": "B", "error_phrase": "observers", "correction": "observations"}, {"num": 38, "sentence": "Edward MacDowell [[remembers]] as the composer of such perennial favorites as “To a Wild Rose” and “To a Water Lily.”", "display": "Edward MacDowell remembers as the composer of such perennial favorites as “To a Wild Rose” and “To a Water Lily.”", "options": ["Edward MacDowell", "perennial favorites", "remembers", "To a Water Lily"], "answer": "C", "error_phrase": "remembers", "correction": "is remembered"}, {"num": 39, "sentence": "Animism is the belief that objects and natural phenomena such as rivers, rocks, and wind [[are live]] and have feelings.", "display": "Animism is the belief that objects and natural phenomena such as rivers, rocks, and wind are live and have feelings.", "options": ["the belief that", "such as rivers, rocks, and wind", "have feelings", "are live"], "answer": "D", "error_phrase": "are live", "correction": "are alive"}, {"num": 40, "sentence": "Newtonian physics accounts for [[the observing orbits]] of the planets and the moons.", "display": "Newtonian physics accounts for the observing orbits of the planets and the moons.", "options": ["the observing orbits", "Newtonian physics", "accounts for", "of the planets and the moons"], "answer": "A", "error_phrase": "the observing orbits", "correction": "the observed orbits"}]}, "reading": [{"title": "The Hippopotamus", "range": "1-10", "text": "The hippopotamus is the third largest land animal, smaller only than the elephant and the rhinoceros. Its name comes from two Greek words which mean \"river horse.\" The long name of this animal is often shortened to the easier to handle term \"hippo.\"\n\nThe hippo has a natural affinity for the water. It does not float on top of the water; instead, it can easily walk along the bottom of a body of water. The hippo commonly remains underwater for three to five minutes and has been known to stay under for up to half an hour before coming up for air.\n\nIn spite of its name, the hippo has relatively little in common with the horse and instead has a number of interesting similarities in common with the whale. When a hippo comes up after a stay at the bottom of a lake or river, it releases air through a blowhole, just like a whale. In addition, the hippo resembles the whale in that they both have thick layers of blubber for protection and they are almost completely hairless.", "questions": [{"num": 1, "prompt": "The topic of this passage is", "options": ["the largest land animals", "the derivations of animal names", "the characteristics of the hippo", "the relation between the hippo and the whale"], "answer": "C"}, {"num": 2, "prompt": "It can be inferred from the passage that the rhinoceros is", "options": ["smaller than the hippo", "equal in size to the elephant", "a hybrid of the hippo and the elephant", "one of the two largest types of land animals"], "answer": "D"}, {"num": 3, "prompt": "The possessive \"Its\" in line 2 refers to", "options": ["hippopotamus", "elephant", "rhinoceros", "horse"], "answer": "A"}, {"num": 4, "prompt": "It can be inferred from the passage that the hippopotamus is commonly called a hippo because the word \"hippo\" is", "options": ["simpler to pronounce", "scientifically more accurate", "the original name", "easier for the animal to recognize"], "answer": "A"}, {"num": 5, "prompt": "The word \"float\" in line 4 is closest in meaning to", "options": ["sink", "drift", "eat", "flap"], "answer": "B"}, {"num": 6, "prompt": "According to the passage, what is the maximum time that hippos have been known to stay underwater?", "options": ["Three minutes", "Five minutes", "Thirty minutes", "Ninety minutes"], "answer": "C"}, {"num": 7, "prompt": "The expression \"has relatively little in common\" in line 7 could best be replaced by", "options": ["has few interactions", "is not normally found", "has minimal experience", "shares few similarities"], "answer": "D"}, {"num": 8, "prompt": "The passage states that one way in which a hippo is similar to a whale is that", "options": ["they both live on the bottoms of rivers", "they both have blowholes", "they are both named after horses", "they both breathe underwater"], "answer": "B"}, {"num": 9, "prompt": "The word \"blubber\" in line 10 is closest in meaning to", "options": ["fat", "metal", "water", "skin"], "answer": "A"}, {"num": 10, "prompt": "The passage states that the hippo does not", "options": ["like water", "resemble the whale", "have a protective coating", "have much hair"], "answer": "D"}]}, {"title": "John James Audubon", "range": "11-19", "text": "John James Audubon, nineteenth-century artist and naturalist, is known as one of the foremost authorities on North American birds. Born in Les Cayes, Haiti, in 1785, Audubon was raised in France and studied art under French artist Jacques-Louis David. After settling on his father's Pennsylvania estate at the age of eighteen, he first began to study and paint birds.\n\nIn his young adulthood, Audubon undertook numerous enterprises, generally without a tremendous amount of success; at various times during his life he was involved in a mercantile business, a lumber and grist mill, a taxidermy business, and a school. His general mode of operating a business was to leave it either unattended or in the hands of a partner and take off on excursions through the wilds to paint the natural life that he saw. His business career came to an end in 1819 when he was jailed for debt and forced to file for bankruptcy.\n\nIt was at that time that Audubon began seriously to pursue the dream of publishing a collection of his paintings of birds. For the next six years he painted birds in their natural habitats while his wife worked as a teacher to support the family. His Birds of America, which included engravings of 435 of his colorful and lifelike water colors, was published in parts during the period from 1826 to 1838 in England. After the success of the English editions, American editions of his work were published in 1839, and his fame and fortune were ensured.", "questions": [{"num": 11, "prompt": "This passage is mainly about", "options": ["North American birds", "Audubon's route to success as a painter of birds", "the works that Audubon published", "Audubon's preference for travel in natural habitats"], "answer": "B"}, {"num": 12, "prompt": "The word \"foremost\" in line 1 is closest in meaning to", "options": ["prior", "leading", "first", "largest"], "answer": "B"}, {"num": 13, "prompt": "In the second paragraph, the author mainly discusses", "options": ["how Audubon developed his painting style", "Audubon's involvement in a mercantile business", "where Audubon went on his excursions", "Audubon's unsuccessful business practices"], "answer": "D"}, {"num": 14, "prompt": "The word \"mode\" in line 7 could best be replaced by", "options": ["method", "vogue", "average", "trend"], "answer": "A"}, {"num": 15, "prompt": "Audubon decided not to continue to pursue business when", "options": ["he was injured in an accident at a grist mill", "he decided to study art in France", "he was put in prison because he owed money", "he made enough money from his paintings"], "answer": "C"}, {"num": 16, "prompt": "The word \"pursue\" in line 11 is closest in meaning to", "options": ["imagine", "share", "follow", "deny"], "answer": "C"}, {"num": 17, "prompt": "According to the passage, Audubon's paintings", "options": ["were realistic portrayals", "used only black, white, and gray", "were done in oils", "depicted birds in cages"], "answer": "A"}, {"num": 18, "prompt": "The word \"support\" in line 13 could best be replaced by", "options": ["tolerate", "provide for", "side with", "fight for"], "answer": "B"}, {"num": 19, "prompt": "It can be inferred from the passage that after 1839 Audubon", "options": ["unsuccessfully tried to develop new businesses", "continued to be supported by his wife", "traveled to Europe", "became wealthy"], "answer": "D"}]}, {"title": "Schizophrenia", "range": "20-29", "text": "Schizophrenia is often confused with multiple personality disorder yet is quite distinct from it. Schizophrenia is one of the more common mental disorders, considerably more common than multiple personality disorder. The term \"schizophrenia\" is composed of roots which mean \"a splitting of the mind,\" but it does not refer to a division into separate and distinct personalities, as occurs in multiple personality disorder. Instead, schizophrenic behavior is generally characterized by illogical thought patterns and withdrawal from reality. Schizophrenics often live in a fantasy world where they hear voices that others cannot hear, often voices of famous people. Schizophrenics tend to withdraw from families and friends and communicate mainly with the \"voices\" that they hear in their minds.\n\nIt is common for the symptoms of schizophrenia to develop during the late teen years or early twenties, but the causes of schizophrenia are not well understood. It is believed that heredity may play a part in the onset of schizophrenia. In addition, abnormal brain chemistry also seems to have a role; certain brain chemicals, called neurotransmitters, have been found to be at abnormal levels in some schizophrenics.", "questions": [{"num": 20, "prompt": "The paragraph preceding the passage most probably discusses", "options": ["the causes of schizophrenia", "multiple personality disorder", "the most common mental disorder", "possible cures for schizophrenia"], "answer": "B"}, {"num": 21, "prompt": "Which of the following is true about schizophrenia and multiple personality disorder?", "options": ["They are relatively similar.", "One is a psychological disorder, while the other is not.", "Many people mistake one for the other.", "Multiple personality disorder occurs more often than schizophrenia."], "answer": "C"}, {"num": 22, "prompt": "\"Disorder\" in line 3 is closest in meaning to which of the following?", "options": ["Disruption", "Untidiness", "Misalignment", "Disease"], "answer": "D"}, {"num": 23, "prompt": "It can be inferred from the passage that a \"schism\" is", "options": ["a division into factions", "a mental disease", "a personality trait", "a part of the brain"], "answer": "A"}, {"num": 24, "prompt": "What is NOT true about schizophrenia, according to the passage?", "options": ["It is characterized by separate and distinct personalities.", "It often causes withdrawal from reality.", "Its symptoms include illogical thought patterns.", "Its victims tend to hear voices in their minds."], "answer": "A"}, {"num": 25, "prompt": "According to the passage, how do schizophrenics generally relate to their families?", "options": ["They are quite friendly with their families.", "They become remote from their families.", "They have an enhanced ability to understand their families.", "They communicate openly with their families."], "answer": "B"}, {"num": 26, "prompt": "It can be inferred from the passage that it would be least common for schizophrenia to develop at the age of", "options": ["fifteen", "twenty", "twenty-five", "thirty"], "answer": "D"}, {"num": 27, "prompt": "The word \"onset\" in line 11 is closest in meaning to", "options": ["start", "medication", "effect", "age"], "answer": "A"}, {"num": 28, "prompt": "The word \"abnormal\" in line 11 is closest in meaning to", "options": ["unstable", "unregulated", "uncharted", "unusual"], "answer": "D"}, {"num": 29, "prompt": "Where in the passage does the author explain the derivation of the term \"schizophrenia\"?", "options": ["Lines 3-5", "Lines 5-6", "Lines 9-10", "Lines 11-13"], "answer": "A"}]}, {"title": "The Bristlecone Pine", "range": "30-39", "text": "People are often surprised to learn just how long some varieties of trees can live. If asked to estimate the age of the oldest living trees on Earth, they often come up with guesses in the neighborhood of two or perhaps three hundred years. The real answer is considerably larger than that, more than five thousand years.\n\nThe tree that wins the prize for its considerable maturity is the bristlecone pine of California. This venerable pine predates wonders of the ancient world such as the pyramids of Egypt, the Hanging Gardens of Babylon, and the Colossus of Rhodes. It is not nearly as tall as the giant redwood that is also found in California, and, in fact, it is actually not very tall compared with many other trees, often little more than five meters in height. This relatively short height may be one of the factors that aid the bristlecone pine in living to a ripe old age -- high winds and inclement weather cannot easily reach the shorter trees and cause damage. An additional factor that contributes to the long life of the bristlecone pine is that this type of tree has a high percentage of resin, which prevents rot from developing in the tree trunk and branches.", "questions": [{"num": 30, "prompt": "The best title for this passage would be", "options": ["The Size of the Bristlecone Pine", "Three-Hundred-Year-Old Forests", "The Wonders of the Ancient World", "An Amazingly Enduring Tree"], "answer": "D"}, {"num": 31, "prompt": "The word \"estimate\" in line 2 is closest in meaning to", "options": ["measure", "approximate", "evaluate", "view"], "answer": "B"}, {"num": 32, "prompt": "The expression \"in the neighborhood of\" in lines 2-3 could best be replaced by", "options": ["of approximately", "on the same block as", "with the friendliness of", "located close to"], "answer": "A"}, {"num": 33, "prompt": "It can be inferred from the passage that most people", "options": ["are quite accurate in their estimates of the ages of trees", "have two to three hundred trees in their neighborhoods", "do not really have any idea how old the oldest trees on Earth are", "can name some three-hundred-year-old trees"], "answer": "C"}, {"num": 34, "prompt": "According to the passage, approximately how old are the oldest trees on Earth?", "options": ["Two hundred years old", "Three hundred years old", "Five hundred years old", "Five thousand years old"], "answer": "D"}, {"num": 35, "prompt": "The word \"venerable\" in line 6 is closest in meaning to which of the following?", "options": ["Ancient", "Incredible", "Towering", "Unrecognizable"], "answer": "A"}, {"num": 36, "prompt": "The author mentions the Egyptian pyramids as an example of something that is", "options": ["far away", "believed to be strong", "extremely tall", "known to be old"], "answer": "D"}, {"num": 37, "prompt": "Which of the following is true about the bristlecone pine?", "options": ["It is as tall as the great pyramids.", "It is never more than five meters in height.", "It is short in comparison to many other trees.", "It can be two to three hundred feet tall."], "answer": "C"}, {"num": 38, "prompt": "The word \"inclement\" in line 10 could best be replaced by", "options": ["sunny", "bad", "unusual", "strong"], "answer": "B"}, {"num": 39, "prompt": "The passage states that resin", "options": ["assists the tree trunks to develop", "is found only in the bristlecone pine", "flows from the branches to the tree trunk", "helps stop rot from starting"], "answer": "D"}]}, {"title": "Bank of America / Bank of Italy", "range": "40-50", "text": "The organization that today is known as the Bank of America did start out in America, but under quite a different name. Italian American A. P. Giannini did start his bank on October 17, 1904, in a renovated saloon in San Francisco's Italian community of North Beach under the name Bank of Italy, with immigrants and first-time bank customers comprising the majority of his first customers. During its development, Giannini's bank survived major crises in the form of a natural disaster and a major economic upheaval that not all other banks were able to overcome.\n\nOne major test for Giannini's bank occurred on April 18, 1906, when a massive earthquake struck San Francisco, followed by a raging fire that destroyed much of the city. Giannini obtained two wagons and teams of horses, filled the wagons with the bank's reserves, mostly in the form of gold, covered the reserves with crates of oranges, and escaped from the chaos of the city with his clients' funds protected. In the aftermath of the disaster, Giannini's bank was the first to resume operations. Unable to install the bank in a proper office setting, Giannini opened shop on the Washington Street Wharf on a makeshift desk created from boards and barrels.\n\nIn the period following the 1906 fire, the Bank of Italy continued to prosper and expand. By 1918 there were twenty-four branches of the Bank of Italy, and by 1928 Giannini had acquired numerous other banks, including a Bank of America located in New York City. In 1930 he consolidated all the branches of the Bank of Italy, the Bank of America in New York City, and another Bank of America that he had formed in California into the Bank of America National Trust and Savings Association.\n\nA second major crisis for the bank occurred during the Great Depression of the 1930s. Although Giannini had already retired prior to the darkest days of the Depression, he became incensed when his successor began selling off banks during the bad economic times. Giannini resumed leadership of the bank at the age of sixty-two. Under Giannini's leadership, the bank weathered the storm of the Depression and subsequently moved into a phase of overseas development.", "questions": [{"num": 40, "prompt": "According to the passage, Giannini", "options": ["opened the Bank of America in 1904", "worked in a bank in Italy", "set up the Bank of America prior to setting up the Bank of Italy", "later changed the name of the Bank of Italy"], "answer": "D"}, {"num": 41, "prompt": "Where did Giannini open his first bank?", "options": ["In New York City", "In what used to be a bar", "On Washington Street Wharf", "On a makeshift desk"], "answer": "B"}, {"num": 42, "prompt": "According to the passage, which of the following is NOT true about the San Francisco earthquake?", "options": ["It happened in 1906.", "It occurred in the aftermath of a fire.", "It caused problems for Giannini's bank.", "It was a tremendous earthquake."], "answer": "B"}, {"num": 43, "prompt": "The word \"raging\" in line 8 could best be replaced by", "options": ["angered", "localized", "intense", "feeble"], "answer": "C"}, {"num": 44, "prompt": "It can be inferred from the passage that Giannini used crates of oranges after the earthquake", "options": ["to hide the gold", "to fill up the wagons", "to provide nourishment for his customers", "to protect the gold from the fire"], "answer": "A"}, {"num": 45, "prompt": "The word \"chaos\" in line 10 is closest in meaning to", "options": ["legal system", "extreme heat", "overdevelopment", "total confusion"], "answer": "D"}, {"num": 46, "prompt": "The word \"consolidated\" in line 17 is closest in meaning to", "options": ["hardened", "merged", "moved", "sold"], "answer": "B"}, {"num": 47, "prompt": "The passage states that after his retirement, Giannini", "options": ["began selling off banks", "caused economic misfortune to occur", "supported the bank's new management", "returned to work"], "answer": "D"}, {"num": 48, "prompt": "The expression \"weathered the storm of\" in line 23 could best be replaced by", "options": ["found a cure for", "rained on the parade of", "survived the ordeal of", "blew its stack at"], "answer": "C"}, {"num": 49, "prompt": "Where in the passage does the author describe Giannini's first banking clients?", "options": ["Lines 2-5", "Lines 7-8", "Lines 12-13", "Lines 14-16"], "answer": "A"}, {"num": 50, "prompt": "The paragraph following the passage most likely discusses", "options": ["bank failures during the Great Depression", "a third major crisis of the Bank of America", "the international development of the Bank of America", "how Giannini spent his retirement"], "answer": "C"}]}]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('toefl-data').textContent);
+
+// Tabel konversi skor resmi TOEFL PBT (Scoring Information, hal. 601-602)
+// index = jumlah jawaban benar (0-50); array = [Section1 Listening, Section2 Structure&WE, Section3 Reading]
+// Section 2 hanya valid untuk 0-40 soal (null = tidak ada nilai konversi resmi di atas 40)
+const SCORE_TABLE = {
+  50:[68,null,67], 49:[67,null,66], 48:[66,null,65], 47:[65,null,63], 46:[63,null,61],
+  45:[62,null,60], 44:[61,null,59], 43:[60,null,58], 42:[59,null,57], 41:[58,null,56],
+  40:[57,68,55], 39:[57,67,54], 38:[56,65,54], 37:[55,63,53], 36:[54,61,52],
+  35:[54,60,52], 34:[53,58,51], 33:[52,57,50], 32:[52,56,49], 31:[51,55,48],
+  30:[51,54,48], 29:[50,53,47], 28:[49,52,46], 27:[49,51,46], 26:[48,50,45],
+  25:[48,49,44], 24:[47,48,43], 23:[47,47,43], 22:[46,46,42], 21:[45,45,41],
+  20:[45,44,40], 19:[44,43,39], 18:[43,42,38], 17:[42,41,37], 16:[41,40,36],
+  15:[41,40,35], 14:[37,38,34], 13:[38,37,32], 12:[37,36,31], 11:[35,35,30],
+  10:[33,33,29], 9:[32,31,28], 8:[32,29,28], 7:[31,27,27], 6:[30,26,26],
+  5:[29,25,25], 4:[28,23,24], 3:[27,22,23], 2:[26,21,23], 1:[25,20,22],
+  0:[24,20,21]
+};
+function convertedScore(sectionIdx, numCorrect){
+  const row = SCORE_TABLE[numCorrect];
+  if(!row) return null;
+  return row[sectionIdx];
+}
+
+const USERNAME = "gamma_edu";
+const PASSWORD = "gammaedu17";
+const answers = {}; // key: "L-1", "S-1", "WE-16", "R-1" etc -> selected letter/index
+
+function doLogin(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  if(u === USERNAME && p === PASSWORD){
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    buildAll();
+  } else {
+    err.textContent = "Username atau password salah.";
+  }
+}
+document.getElementById('loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+document.getElementById('loginUser').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+
+function letterFromIndex(i){ return "ABCD"[i]; }
+
+function renderOptions(qkey, options, groupName){
+  let html = '<div class="opts">';
+  options.forEach((opt, i)=>{
+    const letter = letterFromIndex(i);
+    const id = qkey+"_"+letter;
+    html += `<label class="opt" id="lbl_${id}">
+      <input type="radio" name="${groupName}" value="${letter}" onchange="selectAnswer('${qkey}','${letter}','${id}','${groupName}')">
+      <b>(${letter})</b> ${opt}
+    </label>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+function selectAnswer(qkey, letter, id, groupName){
+  answers[qkey] = letter;
+  document.querySelectorAll(`input[name="${groupName}"]`).forEach(inp=>{
+    document.getElementById('lbl_'+qkey+'_'+inp.value).classList.remove('selected');
+  });
+  document.getElementById('lbl_'+id).classList.add('selected');
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = 140;
+  const done = Object.keys(answers).length;
+  document.getElementById('topProgress').textContent = done + " / " + total + " dijawab";
+}
+
+// ---------- SECTION 1: LISTENING ----------
+function buildListening(){
+  let html = `<div class="card">
+    <h2 class="section-title">Section 1 — Listening Comprehension</h2>
+    <div class="directions">Dengarkan audio setiap bagian, lalu jawab pertanyaan berdasarkan percakapan/monolog yang Anda dengar. Audio hanya dapat diputar sesuai kebutuhan Anda (berbeda dari TOEFL asli yang hanya diperdengarkan satu kali).</div>`;
+
+  const parts = [
+    {key:"partA", label:"Part A — Percakapan Singkat (Q1–30)"},
+    {key:"partB", label:"Part B — Percakapan Panjang (Q31–38)"},
+    {key:"partC", label:"Part C — Talks / Monolog (Q39–50)"}
+  ];
+
+  parts.forEach(p=>{
+    const pd = DATA.listening[p.key];
+    html += `<h3 class="part-title">${p.label}</h3>
+      <div class="audio-box">
+        <div class="lbl">🎧 Audio ${p.key.replace('part','Part ')}</div>
+        <audio controls src="${pd.audio}"></audio>
+      </div>`;
+    pd.items.forEach(item=>{
+      const qkey = "L-"+item.num;
+      html += `<div class="q">
+        <div class="qnum">Question ${item.num}</div>
+        ${renderOptions(qkey, item.options, "grp_"+qkey)}
+      </div>`;
+    });
+  });
+
+  html += `</div>`;
+  document.getElementById('sec0').innerHTML = html;
+}
+
+// ---------- SECTION 2: STRUCTURE & WRITTEN EXPRESSION ----------
+function buildStructure(){
+  let html = `<div class="card">
+    <h2 class="section-title">Section 2 — Structure and Written Expression</h2>
+    <h3 class="part-title">Structure (Q1–15)</h3>
+    <div class="directions">Pilih kata atau frasa yang paling tepat untuk melengkapi kalimat.</div>`;
+
+  DATA.structure.structure.forEach(item=>{
+    const qkey = "S-"+item.num;
+    html += `<div class="q">
+      <div class="qnum">Question ${item.num}</div>
+      <div class="qtext">${item.sentence}</div>
+      ${renderOptions(qkey, item.options, "grp_"+qkey)}
+    </div>`;
+  });
+
+  html += `<h3 class="part-title">Written Expression (Q16–40)</h3>
+    <div class="directions">Setiap kalimat memiliki satu bagian yang salah secara gramatikal. Pilih bagian (A/B/C/D) yang harus diperbaiki.<br>
+    <em>Catatan: karena dokumen sumber hasil OCR kehilangan tanda garis bawah asli pada 4 pilihan, batas frasa (A)(B)(C)(D) di bawah ini disusun ulang secara wajar oleh sistem — namun frasa yang salah secara gramatikal tetap diverifikasi langsung dari teks kalimat.</em></div>`;
+
+  DATA.structure.written_expression.forEach(item=>{
+    const qkey = "WE-"+item.num;
+    html += `<div class="q">
+      <div class="qnum">Question ${item.num}</div>
+      <div class="qtext">${item.display}</div>
+      ${renderOptions(qkey, item.options, "grp_"+qkey)}
+    </div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById('sec1').innerHTML = html;
+}
+
+// ---------- SECTION 3: READING ----------
+function buildReading(){
+  let html = `<div class="card">
+    <h2 class="section-title">Section 3 — Reading Comprehension</h2>
+    <div class="directions">Baca setiap bacaan, lalu jawab pertanyaan berdasarkan informasi yang tersurat maupun tersirat dalam teks.</div>`;
+
+  DATA.reading.forEach(p=>{
+    html += `<h3 class="part-title">${p.title} (Q${p.range})</h3>
+      <div class="passage"><div class="passage-title">${p.title}</div>${p.text}</div>`;
+    p.questions.forEach(item=>{
+      const qkey = "R-"+item.num+"-"+p.title.replace(/\s+/g,'');
+      html += `<div class="q">
+        <div class="qnum">Question ${item.num}</div>
+        <div class="qtext">${item.prompt}</div>
+        ${renderOptions(qkey, item.options, "grp_"+qkey)}
+      </div>`;
+    });
+  });
+
+  html += `</div>`;
+  document.getElementById('sec2').innerHTML = html;
+}
+
+function buildAll(){
+  buildListening();
+  buildStructure();
+  buildReading();
+  updateProgress();
+  startTimer();
+}
+
+// ---------- TIMER ----------
+const TEST_DURATION_SECONDS = 115 * 60; // 115 menit, sesuai total waktu TOEFL PBT (Listening ~35 + Structure 25 + Reading 55)
+let timeRemaining = TEST_DURATION_SECONDS;
+let timerInterval = null;
+
+function formatTime(sec){
+  const m = Math.floor(sec/60);
+  const s = sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function startTimer(){
+  if(timerInterval) return; // sudah berjalan, jangan duplikat
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    timeRemaining--;
+    updateTimerDisplay();
+    if(timeRemaining <= 0){
+      clearInterval(timerInterval);
+      timerInterval = null;
+      alert('⏱ Waktu habis! Jawaban Anda akan disubmit otomatis.');
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function stopTimer(){
+  if(timerInterval){
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function updateTimerDisplay(){
+  const el = document.getElementById('topTimer');
+  el.textContent = '⏱ ' + formatTime(Math.max(timeRemaining,0));
+  el.classList.toggle('timer-warning', timeRemaining <= 5*60);
+}
+
+function showSection(i){
+  [0,1,2].forEach(n=>{
+    document.getElementById('sec'+n).style.display = (n===i)?'block':'none';
+    document.getElementById('navbtn'+n).classList.toggle('active', n===i);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ---------- SCORING ----------
+let lastResultsPayload = null;
+
+function submitTest(isAutoSubmit){
+  stopTimer();
+  const pesertaName = document.getElementById('pesertaName').value.trim() || (isAutoSubmit ? 'Peserta (waktu habis, nama tidak diisi)' : '');
+  if(!pesertaName){
+    alert('Mohon isi Nama Peserta terlebih dahulu sebelum submit.');
+    document.getElementById('pesertaName').focus();
+    startTimer(); // lanjutkan timer karena submit dibatalkan
+    return;
+  }
+
+  let structCorrect=0, structTotal=0;
+  let weCorrect=0, weTotal=0;
+  let readCorrect=0, readTotal=0;
+  let listenAnswered=0, listenTotal=0;
+  let listenReview = [];
+
+  let structReview = [];
+  let weReview = [];
+  let readReview = [];
+
+  DATA.structure.structure.forEach(item=>{
+    structTotal++;
+    const qkey="S-"+item.num;
+    const given = answers[qkey];
+    const ok = given === item.answer;
+    if(ok) structCorrect++;
+    structReview.push({num:item.num, given, correct:item.answer, ok, text:item.sentence});
+  });
+
+  DATA.structure.written_expression.forEach(item=>{
+    weTotal++;
+    const qkey="WE-"+item.num;
+    const given = answers[qkey];
+    const ok = given === item.answer;
+    if(ok) weCorrect++;
+    weReview.push({num:item.num, given, correct:item.answer, ok, phrase:item.error_phrase, correction:item.correction, sentence:item.display});
+  });
+
+  DATA.reading.forEach(p=>{
+    p.questions.forEach(item=>{
+      readTotal++;
+      const qkey = "R-"+item.num+"-"+p.title.replace(/\s+/g,'');
+      const given = answers[qkey];
+      const ok = given === item.answer;
+      if(ok) readCorrect++;
+      readReview.push({num:item.num, given, correct:item.answer, ok, prompt:item.prompt, passage:p.title});
+    });
+  });
+
+  let listenCorrect = 0;
+  ['partA','partB','partC'].forEach(pk=>{
+    DATA.listening[pk].items.forEach(item=>{
+      listenTotal++;
+      const given = answers["L-"+item.num];
+      if(given) listenAnswered++;
+      const ok = given === item.answer;
+      if(ok) listenCorrect++;
+      listenReview.push({num:item.num, given, correct:item.answer, ok, part:pk});
+    });
+  });
+
+  const gradedTotal = structTotal + weTotal + readTotal + listenTotal;
+  const gradedCorrect = structCorrect + weCorrect + readCorrect + listenCorrect;
+  const pct = Math.round((gradedCorrect/gradedTotal)*1000)/10;
+
+  // ---------- KONVERSI SKOR TOEFL PBT (217-677) ----------
+  const sec1Raw = listenCorrect;              // Listening, 0-50
+  const sec2Raw = structCorrect + weCorrect;   // Structure + Written Expression, 0-40
+  const sec3Raw = readCorrect;                 // Reading, 0-50
+
+  const sec1Conv = convertedScore(0, sec1Raw);
+  const sec2Conv = convertedScore(1, sec2Raw);
+  const sec3Conv = convertedScore(2, sec3Raw);
+
+  let overallScore = null, avgRounded = null;
+  if(sec1Conv !== null && sec2Conv !== null && sec3Conv !== null){
+    const avgRaw = (sec1Conv + sec2Conv + sec3Conv) / 3;
+    avgRounded = Math.round(avgRaw * 10) / 10;
+    overallScore = Math.round(avgRounded * 10);
+  }
+
+  const overallDisplay = (overallScore !== null) ? overallScore : '—';
+  const overallRange = (overallScore !== null) ? `(skala resmi TOEFL PBT: 217–677)` : `(konversi tidak tersedia untuk kombinasi skor ini)`;
+
+  let html = `<div class="card">
+    <button onclick="backToExam()" style="background:none;border:1px solid var(--border);color:var(--navy2);padding:6px 12px;border-radius:8px;font-size:12.5px;cursor:pointer;margin-bottom:14px;">← Kembali ke Soal</button>
+    <div class="score-hero">
+      <div class="sub">ESTIMASI SKOR TOEFL ANDA</div>
+      <div class="big">${overallDisplay}</div>
+      <div class="sub">${overallRange}</div>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-tile"><div class="n">${sec1Conv !== null ? sec1Conv : '—'}</div><div class="l">Listening (${sec1Raw}/${listenTotal} benar)</div></div>
+      <div class="score-tile"><div class="n">${sec2Conv !== null ? sec2Conv : '—'}</div><div class="l">Structure &amp; WE (${sec2Raw}/${structTotal+weTotal} benar)</div></div>
+      <div class="score-tile"><div class="n">${sec3Conv !== null ? sec3Conv : '—'}</div><div class="l">Reading (${sec3Raw}/${readTotal} benar)</div></div>
+    </div>
+
+    <div class="notice info" style="margin-top:16px;">
+      <b>ℹ️ Detail jumlah benar per bagian:</b><br>
+      Structure: ${structCorrect}/${structTotal} &middot; Written Expression: ${weCorrect}/${weTotal} &middot; Reading: ${readCorrect}/${readTotal} &middot; Listening: ${listenCorrect}/${listenTotal}<br>
+      Total keseluruhan: ${gradedCorrect}/${gradedTotal} (${pct}% benar).
+    </div>
+
+    <div class="notice info">
+      <b>ℹ️ Metode konversi skor:</b> Skor tiap section dikonversi menggunakan tabel resmi "Scoring Information" (Number Correct → Converted Score, skala 20–68 per section). Skor total dihitung dengan menjumlahkan 3 converted score, dibagi 3, lalu dikalikan 10, sesuai metode resmi. [Keyakinan Tinggi] — tabel konversi ditranskripsi langsung dari dokumen sumber yang Anda berikan.
+    </div>
+
+    <div class="notice info">
+      <b>ℹ️ Catatan tentang Written Expression (Q16–40):</b> Dokumen sumber (hasil OCR) tidak mempertahankan posisi 4 garis bawah asli — hanya frasa yang salah secara gramatikal yang berhasil diekstrak dengan jelas. Pilihan (A)(B)(C)(D) pada bagian ini disusun ulang oleh sistem berdasarkan segmentasi kalimat yang wajar, dengan frasa yang salah (dan koreksinya) diverifikasi langsung melalui analisis tata bahasa Inggris. [Keyakinan Tinggi] untuk identifikasi kesalahan &amp; koreksi; [Keyakinan Sedang] untuk posisi huruf (A/B/C/D) karena rekonstruksi format.
+    </div>
+
+    <div class="notice info">
+      <b>📥 Langkah selanjutnya:</b> Klik tombol di bawah untuk mengunduh file jawaban dan skor Anda, lalu kirimkan file tersebut ke <b>geoteknoboost@gmail.com</b> sebagai bukti penyelesaian post test.
+    </div>
+
+    <button class="btn-submit" onclick="downloadResults()">📥 Download Jawaban &amp; Skor</button>
+  </div>
+  `;
+
+  lastResultsPayload = {
+    pesertaName, tanggal: new Date().toLocaleString('id-ID'),
+    gradedCorrect, gradedTotal, pct,
+    structCorrect, structTotal, weCorrect, weTotal, readCorrect, readTotal,
+    listenAnswered, listenTotal, listenCorrect,
+    sec1Raw, sec2Raw, sec3Raw, sec1Conv, sec2Conv, sec3Conv, overallScore,
+    structReview, weReview, readReview, listenReview
+  };
+
+  // Sembunyikan halaman soal, tampilkan halaman skor sebagai layar terpisah
+  document.getElementById('pesertaNameCard').style.display = 'none';
+  document.querySelector('.section-nav').style.display = 'none';
+  document.getElementById('sec0').style.display = 'none';
+  document.getElementById('sec1').style.display = 'none';
+  document.getElementById('sec2').style.display = 'none';
+  document.querySelector('.submit-bar').style.display = 'none';
+
+  document.getElementById('results').innerHTML = html;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function backToExam(){
+  document.getElementById('pesertaNameCard').style.display = '';
+  document.querySelector('.section-nav').style.display = '';
+  document.getElementById('sec0').style.display = 'block';
+  document.getElementById('sec1').style.display = 'none';
+  document.getElementById('sec2').style.display = 'none';
+  document.querySelector('.submit-bar').style.display = '';
+  document.getElementById('results').innerHTML = '';
+  showSection(0);
+  startTimer();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function downloadResults(){
+  if(!lastResultsPayload) return;
+  const d = lastResultsPayload;
+
+  let txt = '';
+  txt += `TOEFL POST TEST - HASIL & JAWABAN\n`;
+  txt += `================================\n`;
+  txt += `Nama Peserta : ${d.pesertaName}\n`;
+  txt += `Tanggal      : ${d.tanggal}\n\n`;
+  txt += `ESTIMASI SKOR TOEFL TOTAL: ${d.overallScore !== null ? d.overallScore : '-- (konversi tidak tersedia)'}  (skala resmi 217-677)\n`;
+  txt += `  - Listening           : ${d.listenCorrect} / ${d.listenTotal} benar -> converted score: ${d.sec1Conv !== null ? d.sec1Conv : '-'}\n`;
+  txt += `  - Structure & Written Expression : ${d.sec2Raw} / ${d.structTotal + d.weTotal} benar -> converted score: ${d.sec2Conv !== null ? d.sec2Conv : '-'}\n`;
+  txt += `      (Structure: ${d.structCorrect}/${d.structTotal}, Written Expression: ${d.weCorrect}/${d.weTotal})\n`;
+  txt += `  - Reading             : ${d.readCorrect} / ${d.readTotal} benar -> converted score: ${d.sec3Conv !== null ? d.sec3Conv : '-'}\n`;
+  txt += `  - Total jawaban benar (semua section): ${d.gradedCorrect} / ${d.gradedTotal} (${d.pct}%)\n\n`;
+
+  txt += `--- JAWABAN LISTENING (Q1-50) ---\n`;
+  d.listenReview.forEach(it=>{ txt += `No. ${it.num}: ${it.given ? it.given : '(belum dijawab)'} | Kunci: ${it.correct} | ${it.ok ? 'BENAR' : 'SALAH'}\n`; });
+
+  txt += `\n--- JAWABAN STRUCTURE (Q1-15) ---\n`;
+  d.structReview.forEach(it=>{ txt += `No. ${it.num}: ${it.given ? it.given : '(belum dijawab)'} | Kunci: ${it.correct} | ${it.ok ? 'BENAR' : 'SALAH'}\n`; });
+
+  txt += `\n--- JAWABAN WRITTEN EXPRESSION (Q16-40) ---\n`;
+  d.weReview.forEach(it=>{ txt += `No. ${it.num}: ${it.given ? it.given : '(belum dijawab)'} | Kunci: ${it.correct} | ${it.ok ? 'BENAR' : 'SALAH'}\n`; });
+
+  txt += `\n--- JAWABAN READING COMPREHENSION (Q1-50) ---\n`;
+  d.readReview.forEach(it=>{ txt += `No. ${it.num} (${it.passage}): ${it.given ? it.given : '(belum dijawab)'} | Kunci: ${it.correct} | ${it.ok ? 'BENAR' : 'SALAH'}\n`; });
+
+  txt += `\n--------------------------------\n`;
+  txt += `Silakan kirimkan file ini ke geoteknoboost@gmail.com sebagai bukti penyelesaian post test.\n`;
+
+  const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeName = (d.pesertaName || 'peserta').replace(/[^a-zA-Z0-9]+/g,'_');
+  a.href = url;
+  a.download = `TOEFL_PostTest_${safeName}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
